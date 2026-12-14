@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:560px;padding:30px 40px}
+h3{font:700 24px Inter;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{font:400 14px Inter;color:var(--text-secondary);margin-bottom:10px}
+svg{display:block;width:1200px;height:420px}
+text{font-family:'JetBrains Mono',monospace;fill:var(--text-secondary);font-size:13px}
+text.v{fill:var(--text-primary);font-weight:600}
+</style></head><body><div class="frame" id="f"></div>
+<script>
+const N=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const T=(s,x,y,c='',anchor='start')=>{const e=N('text',{x,y,class:c,'text-anchor':anchor});e.textContent=s;return e};
+const which=location.hash.slice(1)||'1', f=document.getElementById('f');
+const svg=N('svg',{viewBox:'0 0 1200 420'});
+let title='',sub='';
+if(which=='1'){ // per-stage time
+  title='Where one 1080p frame spends its time';sub='Median of 15 runs after 3 warm-ups, '+DATA.machine.threads+' threads. Lower is better.';
+  const s=DATA.stage_ms_1080p,k=Object.keys(s),mx=Math.max(...k.map(x=>s[x].median));
+  k.forEach((n,i)=>{const y=20+i*76,w=Math.max(4,s[n].median/mx*640);
+    svg.append(T(n,0,y+22),N('rect',{x:300,y,width:w,height:34,rx:6,fill:n.startsWith('grade full')?'#ff4fa3':'#338ced'}),T(s[n].median+' ms',310+w,y+23,'v'),
+      T('min '+s[n].min+' · max '+s[n].max,300,y+56));});
+}
+if(which=='2'){ // cut detection trace
+  const d=DATA.diff_trace_1080p,sc=d.scores,mx=0.7;
+  title='Cut detection: planted vs found';sub='Mean abs difference of 64x36 grey thumbnails between neighbouring frames of a 1080p H.264 clip. Dashed line = threshold '+d.threshold+'.';
+  const x=i=>60+i*(1120/sc.length),y=v=>380-v/mx*340;
+  svg.append(N('line',{x1:60,x2:1180,y1:380,y2:380,stroke:'#2c2c2c'}));
+  sc.forEach((v,i)=>{const cut=d.planted.includes(i+1);svg.append(N('rect',{x:x(i),y:y(v),width:1120/sc.length-3,height:380-y(v),rx:2,fill:cut?'#ff4fa3':'#338ced'}))});
+  svg.append(N('line',{x1:60,x2:1180,y1:y(d.threshold),y2:y(d.threshold),stroke:'#d28e05','stroke-dasharray':'6 5'}),T('threshold '+d.threshold,1180,y(d.threshold)-8,'','end'));
+  d.planted.forEach(p=>svg.append(T('planted cut @ frame '+p,x(p-1)+20,y(sc[p-1])-8,'v')));
+  svg.append(T('largest non-cut score: '+Math.max(...sc.filter((v,i)=>!d.planted.includes(i+1))).toFixed(3),60,412));
+}
+if(which=='3'){ // bloom profile
+  const b=DATA.bloom_profile,mx=Math.max(...b.gain_levels);
+  title='The bloom stays near the colour';sub='Luminance (0-255) added by the bloom + outline, measured to the right of a kept-colour box at 1080p. Far away (>640 px): max |change| '+b.far_gain_max_abs+'.';
+  const x=i=>70+i*(1100/(b.distance_px.length)),y=v=>370-v/mx*320;
+  svg.append(N('line',{x1:60,x2:1180,y1:370,y2:370,stroke:'#2c2c2c'}));
+  b.gain_levels.forEach((v,i)=>{svg.append(N('rect',{x:x(i),y:y(v),width:1100/b.distance_px.length-8,height:370-y(v),rx:3,fill:'#338ced'}),T(v.toFixed(0),x(i)+14,y(v)-6,'v'));
+    if(i%2==0)svg.append(T(b.distance_px[i]+'px',x(i)+4,396))});
+}
+if(which=='4'){ // escaping
+  const e=DATA.escaping;title='Hostile caption text stays text';sub='19 nasty strings (quotes, colons, backslashes, braces, injected lines). Each is checked in the .ass file and rendered through libass.';
+  [['structural','.ass file checks'],['rendered','rendered with libass']].forEach(([k,l],i)=>{const y=40+i*150,p=e[k].passed,t=p+e[k].failed+e[k].skipped;
+    svg.append(T(l,0,y+30),N('rect',{x:300,y,width:760,height:44,rx:8,fill:'#222'}),N('rect',{x:300,y,width:760*p/t,height:44,rx:8,fill:'#00a888'}),T(p+' / '+t+' passed',1076,y+29,'v'))});
+  svg.append(T('skipped: '+(e.structural.skipped+e.rendered.skipped)+'   failed: '+(e.structural.failed+e.rendered.failed),300,330));
+}
+f.innerHTML='<div class="eyebrow">glow-edit · measured '+DATA.machine.date+' · '+DATA.machine.cpu.split(',')[0]+'</div><h3>'+title+'</h3><div class="sub">'+sub+'</div>';
+f.append(svg);
+</script></body></html>

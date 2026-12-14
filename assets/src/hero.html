@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:56px 64px;display:grid;grid-template-columns:1fr 1.18fr;gap:48px;align-items:center}
+h1{font:800 62px/1.03 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#338ced,#ff4fa3);-webkit-background-clip:text;color:transparent}
+p.sub{font:400 20px/1.45 Inter;color:var(--text-secondary);max-width:470px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pair{position:relative;padding:14px}
+.pair img{width:100%;display:block;border-radius:10px}
+.pair .lab{position:absolute;font:600 12px 'JetBrains Mono';background:rgba(0,0,0,.7);padding:4px 8px;border-radius:5px;color:#efefef}
+.badge{position:absolute;top:-12px;right:18px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.row2{display:grid;gap:10px}
+.big{margin-top:12px;display:flex;align-items:baseline;gap:12px}
+.big b{font:700 44px/1 'JetBrains Mono';letter-spacing:-.04em}
+.big span{font:500 15px Inter;color:var(--text-secondary)}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">glow-edit · numpy + OpenCV + ffmpeg</div>
+  <h1>Grey world.<br><em>Neon</em> where<br>you say.</h1>
+  <p class="sub">Keep the colours you pick, push them to neon with a triple bloom, punch in on every cut, then burn glowing captions. One CLI, no GPU.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:#ff4fa3"></span>glow <small>grade</small></span>
+    <span class="chip"><span class="dot" style="background:#338ced"></span>quote <small>captions</small></span>
+    <span class="chip"><span class="dot" style="background:#00a888"></span>demo-clip <small>synthetic</small></span>
+  </div>
+</div>
+<div class="card pair">
+  <span class="badge">MEASURED</span>
+  <div style="position:relative"><img src="split.png"><span class="lab" style="top:12px;left:12px">before</span><span class="lab" style="top:12px;right:12px">after · keep=red,blue</span></div>
+  <div class="big"><b id="cuts"></b><span>planted cuts found, 0 false alarms (4 clips)</span></div>
+  <div class="big" style="margin-top:6px"><b id="fps" style="font-size:26px;color:var(--text-secondary)"></b><span>fps end to end at 1920x1080, CPU only</span></div>
+</div>
+</div><script>document.getElementById('fps').textContent=DATA.e2e_1080p.fps_median.toFixed(1);document.getElementById('cuts').textContent=DATA.cuts_total.found_correct+'/'+DATA.cuts_total.planted</script></body></html>

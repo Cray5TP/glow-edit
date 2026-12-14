@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:720px;padding:36px 44px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+h2{font:800 30px/1.1 Inter;letter-spacing:-.03em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:588px}
+.cell{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell span{position:absolute;left:10px;bottom:10px;font:600 13px 'JetBrains Mono';background:rgba(0,0,0,.72);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div class="head"><div><div class="eyebrow">same synthetic frame, six looks · --keep</div><h2>Pick the colours, everything else goes grey.</h2></div>
+<div class="foot">frame drawn in code (shapes on a gradient), no footage</div></div>
+<div class="grid">
+<div class="cell"><img src="look_orig.png"><span>original</span></div>
+<div class="cell"><img src="look_red.png"><span>--keep red</span></div>
+<div class="cell"><img src="look_blue.png"><span>--keep blue</span></div>
+<div class="cell"><img src="look_redblue.png"><span>--keep red,blue</span></div>
+<div class="cell"><img src="look_green.png"><span>--keep green</span></div>
+<div class="cell"><img src="look_all.png"><span>--keep red,blue,green</span></div>
+</div></div></body></html>
