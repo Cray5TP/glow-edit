@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="왼쪽 원본, 오른쪽 글로우 편집과 자막. 샷 3개, 컷 2번." width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 합성 영상의 한 프레임 원본이에요. 오른쪽은 같은 프레임을 `glow_edit.glow.grade(frame, ["red", "blue"])`에 통과시킨 결과로, 배경은 회색이고 빨강·파랑만 네온에 번짐과 윤곽 빛이 붙어요. `python analysis/before_after.py`로 만들었어요.
+
 ## 🤔 왜 만들었나요
 
 "회색 세상에 색만 빛나는" 편집은 숏폼에서 많이 보이는데, 손으로 하면 샷마다 마스크 키프레임과 블러 겹치기를 해야 해요. `glow-edit`은 numpy, OpenCV, ffmpeg만으로 이 룩 전체를 명령줄에서 만들어요. 자주 깨지는 부분도 넣었어요. 자막은 ASS 파일로 만들어 굽는데, 글자 속 따옴표·콜론·역슬래시·`{`가 자막 위치, 크기, 줄 수를 바꾸지 못하게 이스케이프해요.

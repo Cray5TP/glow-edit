@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Left: original synthetic clip. Right: glow edit with captions. Three shots, two cuts." width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: one frame of the synthetic clip, unedited. Right: the same frame through `glow_edit.glow.grade(frame, ["red", "blue"])`, with a grey world, neon red and blue, bloom and outline glow. Made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 The "grey world with glowing colour" edit is popular in short-form video, and doing it by hand means keyframing masks and stacking blur layers on every shot. `glow-edit` does the whole look from the command line, with plain numpy, OpenCV and ffmpeg. It also ships the part that usually breaks: captions go through a generated ASS file, and the text is escaped so a quote, a colon, a backslash or a `{` in your caption cannot change the position, the size or the number of lines.
