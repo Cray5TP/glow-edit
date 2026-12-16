@@ -25,6 +25,10 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Left: original synthetic clip. Right: glow edit with captions. Three shots, two cuts." width="88%"></p>
 
+## 🌱 New here?
+
+A popular look in short videos: the whole picture turns black-and-white except one or two colours, which glow like neon signs. Doing it by hand means masking and blurring every shot. glow-edit does the whole look from the command line: it keeps the colours you name, lights them up, adds a punch-in zoom with a white flash at every cut, and burns glowing captions on top. It also makes sure that odd characters in a caption (quotes, backslashes, braces) can never scramble the text on screen. It suits short-video creators who want the look without editing software. The headline **8 / 8** means we hid eight scene changes in test clips and the tool found all eight without a false alarm. **1.25 fps** is honest speed: one second of video takes about 20 seconds to process.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -81,6 +85,8 @@ All numbers were measured on 2026-12-14 on one Windows PC (AMD64 Family 25 Model
 - **Escaping.** Strings include `{\an7\pos(5,5)}`, `C:\new\table`, `\N`, an injected `Dialogue:` line, control characters and filter metacharacters.
 - **Tests.** `python -m pytest -q` runs 51 offline tests: colour keep mask selects only the target hue, bloom brightens only near kept colours, cut detection on synthetic cuts, 19 hostile strings x 2.
 
+**What good vs. bad looks like:** for cut detection you want found = planted (8 of 8) and false alarms = 0; the gap between the planted cuts' scores (0.46 and 0.51) and the biggest non-cut score (0.013) is wide, which is why the 0.22 threshold is safe here. For speed, higher fps is better; 1.25 fps is slow, fine for short clips but not for long videos. For the caption safety check, 38 of 38 passed is the goal; any failure would mean a caption could break.
+
 ## ⚙️ How it works
 
 1. **Keep mask.** Hue ranges per colour name, with minimum saturation (0.30) and brightness (0.22) so grey walls and shadows never turn blotchy. The mask edge is softened.
@@ -98,6 +104,32 @@ All numbers were measured on 2026-12-14 on one Windows PC (AMD64 Family 25 Model
 - Hue ranges are fixed; a colour between two names (teal, magenta) may be only half kept.
 - Tested only on Python 3.12 (the package says 3.9+ but I did not run it there).
 - Audio is copied (glow re-encodes it to AAC); I only tested a synthetic tone.
+
+## 📖 Words used here
+
+- **CLI**: a tool you use by typing commands in a terminal.
+- **Neon / bloom / glow**: bright, lit-up colours; bloom is the soft halo of light around bright areas, built here from three blurs of different sizes.
+- **Keep mask / hue / saturation / value**: the mask marks which pixels have the colour you chose. Hue is the colour itself (red, blue...), saturation is how vivid it is, value is how bright.
+- **Screen blend**: a way of mixing light on top of a picture that brightens without ever clipping to pure white too harshly.
+- **Blur / sigma**: softening a picture; sigma says how wide the blur is.
+- **Canny outline**: a standard method for finding the edges of shapes in a picture.
+- **Cut / shot / punch-in**: a cut is where one shot changes to another; a punch-in is a quick zoom at the cut.
+- **Cut detection / threshold / mean absolute difference**: spotting cuts by shrinking each frame to a tiny grey picture and measuring how much it changed from the last one; if it changed by more than the threshold (0.22), it counts as a cut.
+- **Planted cuts / false alarm**: cuts we added to test clips on purpose, and a "cut" reported where there was none.
+- **Frame / fps**: a frame is one still picture in a video; fps is frames per second.
+- **1080p / 360p**: video height in pixels. 1080p is sharp; 360p is small and rough.
+- **H.264 / x264 / AAC / mp4**: the common way pictures (H.264, x264) and sound (AAC) are squeezed into a video file.
+- **ffmpeg / ffprobe / PATH**: free programs for editing and inspecting video and sound; PATH is the list of places the computer looks for programs.
+- **Median**: the middle result of repeated runs.
+- **ASS / libass**: a subtitle file format that allows styling and positions, and the library that draws it.
+- **Escaping / hostile strings**: changing special characters so they show as plain text; hostile strings are test captions full of such special characters on purpose.
+- **Zero-width space**: an invisible character used to stop a backslash from acting as a command.
+- **Font / `.ttf` / `.otf`**: a typeface and its file types.
+- **`minterpolate` / `--fps60`**: ffmpeg's method of creating in-between frames to make 60 fps video; slow.
+- **numpy / OpenCV**: Python libraries for fast number arrays and image work.
+- **CPU / GPU**: the main processor and the graphics card; this tool uses only the CPU.
+- **Offline tests / pytest**: automatic checks that need no internet.
+- **Synthetic clip**: a test video drawn by code, not filmed.
 
 ## ⭐ If this helped
 
