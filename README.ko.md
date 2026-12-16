@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="회색 세상, 고른 곳만 네온. 심어 둔 컷 8개 중 8개를 찾았어요(실측)." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="회색 세상, 고른 곳만 네온. 심어 둔 컷 8개 중 8개를 찾았어요(실측)." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="같은 합성 프레임에 --keep을 여섯 가지로 준 모습" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="같은 합성 프레임에 --keep을 여섯 가지로 준 모습" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="왼쪽 원본, 오른쪽 글로우 편집과 자막. 샷 3개, 컷 2번." width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 합성 영상의 한 프레임 원본이에요. 오른쪽은 같은 프레임을 `glow_edit.glow.grade(frame, ["red", "blue"])`에 통과시킨 결과로, 배경은 회색이고 빨강·파랑만 네온에 번짐과 윤곽 빛이 붙어요. `python analysis/before_after.py`로 만들었어요.
 
@@ -67,12 +67,12 @@ glow-edit quote glow.mp4 final.mp4 --quotes examples/quotes.json --font /path/to
 
 <table align="center">
 <tr>
-<td align="center" width="50%"><img src="assets/fig1-stage-time.png" alt="1080p 프레임 한 장의 단계별 시간"><br><sub><b>그림 1</b> 1080p 한 프레임: 전체 보정 중앙값 731 ms(번짐 없이 450 ms), 컷 검사는 0.9 ms예요.</sub></td>
-<td align="center" width="50%"><img src="assets/fig2-cut-detection.png" alt="프레임 간 차이와 심어 둔 컷"><br><sub><b>그림 2</b> 심은 컷 점수는 0.46과 0.51, 컷이 아닌 곳의 최대는 0.013이에요(기준 0.22).</sub></td>
+<td align="center" width="50%"><img src="assets/fig1-stage-time.ko.png" alt="1080p 프레임 한 장의 단계별 시간"><br><sub><b>그림 1</b> 1080p 한 프레임: 전체 보정 중앙값 731 ms(번짐 없이 450 ms), 컷 검사는 0.9 ms예요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig2-cut-detection.ko.png" alt="프레임 간 차이와 심어 둔 컷"><br><sub><b>그림 2</b> 심은 컷 점수는 0.46과 0.51, 컷이 아닌 곳의 최대는 0.013이에요(기준 0.22).</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/fig3-bloom-profile.png" alt="거리별 번짐 밝기"><br><sub><b>그림 3</b> 번짐은 상자 가장자리에서 48단계, 80 px에서 1단계, 100 px 밖은 0이에요.</sub></td>
-<td align="center"><img src="assets/fig4-escaping.png" alt="이스케이프 시험"><br><sub><b>그림 4</b> 못된 문자열 19개 x 검사 2가지(파일 구조, libass 렌더) = 38 / 38 통과예요.</sub></td>
+<td align="center"><img src="assets/fig3-bloom-profile.ko.png" alt="거리별 번짐 밝기"><br><sub><b>그림 3</b> 번짐은 상자 가장자리에서 48단계, 80 px에서 1단계, 100 px 밖은 0이에요.</sub></td>
+<td align="center"><img src="assets/fig4-escaping.ko.png" alt="이스케이프 시험"><br><sub><b>그림 4</b> 못된 문자열 19개 x 검사 2가지(파일 구조, libass 렌더) = 38 / 38 통과예요.</sub></td>
 </tr>
 </table>
 
